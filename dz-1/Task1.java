@@ -16,6 +16,6 @@ public class Task1 {
         String num2 = "Книга";
         String watermelon = "арбуз";
         
-        System.out.println("Задание 1 выполнено: переменные объявлены корректно.");
+        System.out.println(r);;
     }
 }
