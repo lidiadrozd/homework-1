@@ -13,7 +13,7 @@ public class Task3 {
 
         double min, max;
         
-        // Поиск наименьшего
+        // найдем наименьшее
         if (n1 <= n2 && n1 <= n3) {
             min = n1;
         } else if (n2 <= n1 && n2 <= n3) {
@@ -22,7 +22,7 @@ public class Task3 {
             min = n3;
         }
 
-        // Поиск наибольшего
+        // поиск наибольшего
         if (n1 >= n2 && n1 >= n3) {
             max = n1;
         } else if (n2 >= n1 && n2 >= n3) {

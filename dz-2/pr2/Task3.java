@@ -8,9 +8,24 @@ import java.util.Scanner;
 
 public class Task3 {
     public static void main(String[] args) {
-        int n = new Scanner(System.in).nextInt();
-        boolean f = false;
-        while (n > 0) { if (n % 10 % 2 != 0) { f = true; break; } n /= 10; }
-        System.out.println(f);
+        Scanner s = new Scanner(System.in);
+
+        int n = s.nextInt();  // читаем число
+        boolean f = false;    // флаг
+
+        // разб. число по цифрам
+        while (n > 0) {
+
+            int lastDigit = n % 10;  // берём посл. цифру
+
+            if (lastDigit % 2 != 0) {  // проверка на четность или нечетность
+                f = true;              // ставим флаг
+                break;
+            }
+
+            n /= 10;
+        }
+
+        System.out.println(f);  // вывод true или false
     }
 }
