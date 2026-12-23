@@ -1,5 +1,15 @@
 /*
- * Задание 2: базовый класс Employer
+ * Задание:
+
+Создайте иерархию Employer: Developer, Teacher, Manager.
+  1. В базовом классе разместите ФИО, зарплату,
+     год трудоустройства и образование.
+  2. Добавьте в наследники собственные параметры.
+  3. Реализуйте getInfo(), calculateExperience()
+     и calculateBonus().
+  4. Реализуйте toString(), equals() и hashCode()
+     в базовом классе.
+   Базовый класс Employer
  * поля: ФИО, зарплата, год трудоустройства, образование
  * методы: getInfo, calculateExperience, calculateBonus
  * + toString, equals, hashCode
