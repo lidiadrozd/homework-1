@@ -5,20 +5,20 @@
 
 public class Main3 {
     public static void main(String[] args) {
-        Shape s = new Circle("синий", 3);
-        System.out.println(s + " -> площадь=" + s.area());
+        Shape s = new Circle("красный", 3);
+        System.out.println(s + " площадь=" + s.area());
 
-        Shape[] arr = {
-                new Circle("синий", 3),
-                new Rectangle("зелёный", 4, 6),
-                new Circle("красный", 5)
+        Shape[] shapes = {
+                new Circle("красный", 3),
+                new Circle("синий", 5),
+                new Rectangle("зелёный", 4, 6)
         };
 
-        for (Shape sh : arr) {
-            System.out.println(sh + " -> площадь=" + sh.area());
+        for (Shape sh : shapes) {
+            System.out.println(sh + " площадь=" + sh.area());
         }
 
-        System.out.println("equals: " + arr[0].equals(arr[2]));
-        System.out.println("hashCode: " + arr[0].hashCode());
+        System.out.println("shapes[0].equals(shapes[1]): " + shapes[0].equals(shapes[1]));
+        System.out.println("hashCode: " + shapes[0].hashCode());
     }
 }

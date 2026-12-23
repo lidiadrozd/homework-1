@@ -7,12 +7,13 @@
 public class Developer extends Employer {
     private String language;
 
-    public Developer(String fio, double salary, int year, String edu, String language) {
-        super(fio, salary, year, edu);  // вызов конструктора родителя
+    public Developer(String fio, double salary, int yearEmployed, String education, String language) {
+        super(fio, salary, yearEmployed, education);
         this.language = language;
     }
 
-    // бонус 15% для разрабов
+    public String getLanguage() { return language; }
+
     @Override
     public double calculateBonus() {
         return getSalary() * 0.15;
@@ -20,6 +21,6 @@ public class Developer extends Employer {
 
     @Override
     public String getInfo() {
-        return "Разработчик: " + getFio() + ", язык: " + language;
+        return super.getInfo() + ", язык: " + language;
     }
 }

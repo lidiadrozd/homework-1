@@ -8,21 +8,19 @@
 public class Main4 {
     public static void main(String[] args) {
         Employer[] staff = {
-                new Developer("Петров", 80000, 2019, "Высшее", "Java"),
-                new Teacher("Сидорова", 45000, 2015, "Высшее", "Математика"),
-                new Manager("Козлов", 70000, 2018, "Высшее", "Продажи"),
-                new Developer("Иванов", 90000, 2020, "Высшее", "Python"),
-                new Teacher("Волкова", 50000, 2017, "Высшее", "Физика"),
-                new Manager("Соколов", 75000, 2016, "Высшее", "Логистика")
+                new Developer("Иванов", 80000, 2019, "Высшее", "Java"),
+                new Developer("Петров", 60000, 2021, "Высшее", "Python"),
+                new Teacher("Сидорова", 70000, 2015, "Высшее", "Математика"),
+                new Teacher("Козлова", 55000, 2018, "Высшее", "Физика"),
+                new Manager("Новиков", 100000, 2010, "Высшее", "Разработка"),
+                new Manager("Морозов", 120000, 2008, "Высшее", "Тестирование")
         };
 
-        double totalBonus = 0;
+        double total = 0;
         for (Employer e : staff) {
-            System.out.println(e.getInfo());
-            System.out.println(e);
-            totalBonus += e.calculateBonus();
+            System.out.println(e.getInfo() + ", бонус: " + e.calculateBonus());
+            total += e.calculateBonus();
         }
-
-        System.out.println("Общий фонд бонусов: " + totalBonus);
+        System.out.println("Общий фонд премий: " + total);
     }
 }

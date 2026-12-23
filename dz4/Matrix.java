@@ -7,36 +7,40 @@
  */
 
 public class Matrix {
-    private double[][] data;  // закрытый массив
-    private int rows, cols;
+    private final double[][] data;
+    private final int rows;
+    private final int cols;
 
-    // конструктор
     public Matrix(int rows, int cols) {
-        if (rows <= 0 || cols <= 0)
-            throw new IllegalArgumentException("Недопустимые размеры");
+        if (rows <= 0 || cols <= 0) {
+            throw new IllegalArgumentException("Размеры должны быть положительными");
+        }
         this.rows = rows;
         this.cols = cols;
-        data = new double[rows][cols];
+        this.data = new double[rows][cols];
     }
 
-    // записать значение
+    public int getRows() { return rows; }
+    public int getCols() { return cols; }
+
+    public int size() {
+        return rows * cols;
+    }
+
     public void set(int r, int c, double v) {
-        if (r < 0 || r >= rows || c < 0 || c >= cols)
-            throw new IllegalArgumentException("Недопустимый индекс");
+        if (r < 0 || r >= rows || c < 0 || c >= cols) {
+            throw new IndexOutOfBoundsException("Индекс (" + r + "," + c + ") вне матрицы " + rows + "x" + cols);
+        }
         data[r][c] = v;
     }
 
-    // прочитать значение
     public double get(int r, int c) {
-        if (r < 0 || r >= rows || c < 0 || c >= cols)
-            throw new IllegalArgumentException("Недопустимый индекс");
+        if (r < 0 || r >= rows || c < 0 || c >= cols) {
+            throw new IndexOutOfBoundsException("Индекс (" + r + "," + c + ") вне матрицы " + rows + "x" + cols);
+        }
         return data[r][c];
     }
 
-    // кол-во элементов
-    public int size() { return rows * cols; }
-
-    // сумма всех
     public double sum() {
         double s = 0;
         for (int i = 0; i < rows; i++)
@@ -45,36 +49,26 @@ public class Matrix {
         return s;
     }
 
-    // умножить на число
     public void multiplyBy(double k) {
         for (int i = 0; i < rows; i++)
             for (int j = 0; j < cols; j++)
                 data[i][j] *= k;
     }
 
-    // прибавить число
-    public void addToAll(double k) {
+    public void addToEach(double v) {
         for (int i = 0; i < rows; i++)
             for (int j = 0; j < cols; j++)
-                data[i][j] += k;
+                data[i][j] += v;
     }
 
-    // вывод
     public void print() {
         for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++)
-                System.out.print(data[i][j] + " ");
-            System.out.println();
+            StringBuilder sb = new StringBuilder();
+            for (int j = 0; j < cols; j++) {
+                if (j > 0) sb.append(" ");
+                sb.append(data[i][j]);
+            }
+            System.out.println(sb);
         }
-    }
-
-    public static void main(String[] args) {
-        Matrix m = new Matrix(2, 3);
-        m.set(0,0,1); m.set(0,1,2); m.set(0,2,3);
-        m.set(1,0,4); m.set(1,1,5); m.set(1,2,6);
-        m.print();
-        System.out.println("size=" + m.size() + " sum=" + m.sum());
-        m.multiplyBy(2); m.print();
-        m.addToAll(10); m.print();
     }
 }

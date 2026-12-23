@@ -9,12 +9,21 @@ public class Circle extends Shape {
 
     public Circle(String color, double radius) {
         super(color);
+        if (!Double.isFinite(radius) || radius < 0) {
+            throw new IllegalArgumentException("Некорректный радиус");
+        }
         this.radius = radius;
     }
 
-    @Override
-    public double area() { return Math.PI * radius * radius; }
+    public double getRadius() { return radius; }
 
     @Override
-    public String toString() { return "Circle{r=" + radius + "}"; }
+    public double area() {
+        return Math.PI * radius * radius;
+    }
+
+    @Override
+    public String toString() {
+        return "Circle{" + getColor() + ", r=" + radius + "}";
+    }
 }

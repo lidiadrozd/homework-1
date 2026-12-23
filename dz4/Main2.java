@@ -5,17 +5,18 @@
 
 public class Main2 {
     public static void main(String[] args) {
-        Employer emp = new Employer("Иванов", 50000, 2020, "Высшее");
-        Developer dev = new Developer("Петров", 80000, 2019, "Высшее", "Java");
-        Teacher tea = new Teacher("Сидорова", 45000, 2015, "Высшее", "Математика");
-        Manager man = new Manager("Козлов", 70000, 2018, "Высшее", "Продажи");
+        Employer emp = new Employer("Иванов", 80000, 2019, "Высшее");
+        Developer dev = new Developer("Петров", 80000, 2021, "Высшее", "Java");
+        Teacher tea = new Teacher("Сидорова", 70000, 2015, "Высшее", "Математика");
+        Manager man = new Manager("Козлов", 100000, 2010, "Высшее", "Разработка");
 
-        System.out.println(emp.getInfo());
-        System.out.println(dev.getInfo());
-        System.out.println(tea.getInfo());
-        System.out.println(man.getInfo());
-        System.out.println("Бонус dev: " + dev.calculateBonus());
-        System.out.println(emp);
-        System.out.println("equals: " + emp.equals(dev));
+        System.out.println(emp.getInfo() + ", стаж: " + emp.calculateExperience());
+        System.out.println(dev.getInfo() + ", бонус: " + dev.calculateBonus());
+        System.out.println(tea.getInfo() + ", бонус: " + tea.calculateBonus());
+        System.out.println(man.getInfo() + ", бонус: " + man.calculateBonus());
+
+        Employer copy = new Employer("Иванов", 90000, 2020, "Среднее");
+        System.out.println(emp + " equals " + copy + ": " + emp.equals(copy));
+        System.out.println("hashCode emp=" + emp.hashCode() + ", copy=" + copy.hashCode());
     }
 }

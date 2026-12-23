@@ -5,51 +5,64 @@
  * + toString, equals, hashCode
  */
 
+import java.time.Year;
+import java.util.Objects;
+
 public class Employer {
-    private String fio;  // закрытые поля
+    private String fio;
     private double salary;
     private int yearEmployed;
     private String education;
 
     public Employer(String fio, double salary, int yearEmployed, String education) {
+        if (fio == null || fio.isBlank()) {
+            throw new IllegalArgumentException("Укажите ФИО");
+        }
+        if (!Double.isFinite(salary) || salary < 0) {
+            throw new IllegalArgumentException("Некорректная зарплата");
+        }
+        int currentYear = Year.now().getValue();
+        if (yearEmployed < 1 || yearEmployed > currentYear) {
+            throw new IllegalArgumentException("Некорректный год трудоустройства");
+        }
         this.fio = fio;
         this.salary = salary;
         this.yearEmployed = yearEmployed;
         this.education = education;
     }
 
-    // геттеры
     public String getFio() { return fio; }
     public double getSalary() { return salary; }
+    public int getYearEmployed() { return yearEmployed; }
+    public String getEducation() { return education; }
 
-    // стаж
     public int calculateExperience() {
-        return 2026 - yearEmployed;
+        return Year.now().getValue() - yearEmployed;
     }
 
-    // бонус 10%
     public double calculateBonus() {
         return salary * 0.1;
     }
 
     public String getInfo() {
-        return "ФИО: " + fio + ", з/п: " + salary;
+        return fio + ", з/п " + salary;
     }
 
     @Override
     public String toString() {
-        return "Employer{" + fio + "}";
+        return getClass().getSimpleName() + "{" + fio + "}";
     }
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof Employer)) return false;
-        Employer e = (Employer) o;
-        return fio.equals(e.fio);
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Employer employer = (Employer) o;
+        return Objects.equals(fio, employer.fio);
     }
 
     @Override
     public int hashCode() {
-        return fio.hashCode();
+        return Objects.hash(fio);
     }
 }
